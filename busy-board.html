@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Busy Bunny — Design Your Board</title>
+<link rel="icon" href="assets/images/logo-real.jpg">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .cfg-layout{display:grid;grid-template-columns:1fr 340px;gap:26px;align-items:start;}
+  @media (max-width:960px){.cfg-layout{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <section style="padding-top:34px;">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-i18n="cfg.title"></h2>
+        <p data-i18n="cfg.subtitle"></p>
+      </div>
+
+      <div class="cfg-layout">
+        <div>
+          <!-- Step 1: size -->
+          <div class="step">
+            <h2><span class="step-num">1</span> <span data-i18n="cfg.step1.title"></span></h2>
+            <p class="step-sub" data-i18n="cfg.step1.sub"></p>
+            <div class="size-grid" id="sizeGrid"></div>
+          </div>
+
+          <!-- Step 2: toys -->
+          <div class="step">
+            <h2><span class="step-num">2</span> <span data-i18n="cfg.step2.title"></span></h2>
+            <p class="step-sub" data-i18n="cfg.step2.sub"></p>
+            <div id="toyStepBody"></div>
+          </div>
+
+          <!-- Step 3: name -->
+          <div class="step">
+            <h2><span class="step-num">3</span> <span data-i18n="cfg.step3.title"></span></h2>
+            <p class="step-sub" data-i18n="cfg.step3.sub"></p>
+            <div class="field">
+              <input type="text" id="childNameInput" data-i18n-placeholder="cfg.name.placeholder">
+            </div>
+            <label style="font-weight:700;color:var(--purple-dark);font-size:.9rem;display:block;margin-bottom:8px;" data-i18n="cfg.name.lang"></label>
+            <div class="radio-row" id="nameLangRow">
+              <label class="radio-pill checked" data-val="ar"><input type="radio" name="nameLang" value="ar" checked><span data-i18n="cfg.name.ar"></span></label>
+              <label class="radio-pill" data-val="en"><input type="radio" name="nameLang" value="en"><span data-i18n="cfg.name.en"></span></label>
+            </div>
+          </div>
+
+          <!-- Step 4: theme -->
+          <div class="step">
+            <h2><span class="step-num">4</span> <span data-i18n="cfg.step4.title"></span></h2>
+            <p class="step-sub" data-i18n="cfg.step4.sub"></p>
+            <div class="theme-tabs" id="themeTabs"></div>
+            <div class="theme-grid" id="themeGrid"></div>
+          </div>
+
+          <!-- Step 5: cartoon addon -->
+          <div class="step">
+            <h2><span class="step-num">5</span> Your Kid in Cartoon World</h2>
+            <div class="addon-box">
+              <input type="checkbox" id="cartoonAddon">
+              <div>
+                <h4 data-i18n="cfg.step5.sub"></h4>
+                <p><span class="addon-price" data-i18n="cfg.step5.price"></span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 6: color -->
+          <div class="step">
+            <h2><span class="step-num">6</span> <span data-i18n="cfg.step6.title"></span></h2>
+            <p class="step-sub" data-i18n="cfg.step6.sub"></p>
+            <div class="color-grid" id="colorGrid"></div>
+            <div id="printedNoteField" class="field" style="margin-top:16px;display:none;">
+              <label data-i18n="cfg.color.printed.note"></label>
+              <textarea id="printedNoteInput" rows="3" data-i18n-placeholder="cfg.color.printed.placeholder"></textarea>
+              <p id="printedPriceNote" style="color:var(--pink);font-weight:700;font-size:.85rem;margin-top:6px;"></p>
+            </div>
+          </div>
+
+          <div class="notice-box">
+            <span>🚚</span>
+            <div><strong data-i18n="cfg.delivery.title"></strong><br><span data-i18n="cfg.delivery.text"></span></div>
+          </div>
+          <div class="notice-box pink">
+            <span>💌</span>
+            <div><strong data-i18n="cfg.deposit.title"></strong><br><span data-i18n="cfg.deposit.text"></span></div>
+          </div>
+
+          <!-- Contact -->
+          <div class="step">
+            <h2><span class="step-num">7</span> <span data-i18n="cfg.contact.title"></span></h2>
+            <div class="field">
+              <label data-i18n="cfg.contact.name"></label>
+              <input type="text" id="contactName" data-i18n-placeholder="cfg.contact.name.placeholder">
+            </div>
+            <div class="field">
+              <label data-i18n="cfg.contact.phone1"></label>
+              <input type="tel" id="contactPhone1" placeholder="01xxxxxxxxx">
+            </div>
+            <div class="field">
+              <label data-i18n="cfg.contact.phone2"></label>
+              <input type="tel" id="contactPhone2" placeholder="01xxxxxxxxx">
+            </div>
+            <div class="field">
+              <label data-i18n="cfg.contact.address"></label>
+              <textarea id="contactAddress" rows="2" data-i18n-placeholder="cfg.contact.address.placeholder"></textarea>
+            </div>
+            <div class="field">
+              <label data-i18n="cfg.contact.notes"></label>
+              <textarea id="contactNotes" rows="2" data-i18n-placeholder="cfg.contact.notes.placeholder"></textarea>
+            </div>
+            <p id="formError" style="color:var(--pink);font-weight:700;display:none;" data-i18n="cfg.contact.required"></p>
+            <button type="button" id="submitOrderBtn" class="btn btn-whatsapp btn-block">
+              <span>💬</span> <span data-i18n="cfg.contact.submit"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary sidebar -->
+        <div class="summary-box" id="summaryBox"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/catalog-data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/configurator.js"></script>
+<script>
+  renderHeader('busyboard');
+  renderFooter();
+  initConfigurator();
+</script>
+</body>
+</html>

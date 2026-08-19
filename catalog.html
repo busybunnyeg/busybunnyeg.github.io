@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Busy Bunny — Catalog</title>
+<link rel="icon" href="assets/images/logo-real.jpg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <h2 data-i18n="catalog.title"></h2>
+        <p data-i18n="catalog.subtitle"></p>
+      </div>
+
+      <div id="catalogSections"></div>
+
+      <div class="catalog-cta">
+        <div class="mascot-photo-circle" style="width:110px;margin:0 auto 14px;">
+          <img src="assets/images/mascot-pink-real.jpg" alt="Busy Bunny">
+        </div>
+        <h3 data-i18n="catalog.cta.title"></h3>
+        <p data-i18n="catalog.cta.desc"></p>
+        <a href="busy-board.html" class="btn btn-primary" data-i18n="catalog.cta.button"></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<div class="modal-backdrop" id="tryMeModal">
+  <div class="modal">
+    <button class="modal-close" id="tryMeClose">✕</button>
+    <div id="tryMeImg" class="modal-icon"></div>
+    <h3 id="tryMeName"></h3>
+    <p data-i18n="modal.skill" style="font-weight:700;color:var(--purple-dark);margin-bottom:4px;"></p>
+    <p data-i18n="modal.skill.text" style="color:var(--ink-soft);"></p>
+  </div>
+</div>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/catalog-data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  renderHeader('catalog');
+  renderFooter();
+
+  function renderCatalog() {
+    const mount = document.getElementById('catalogSections');
+    mount.innerHTML = CATALOG_SECTIONS.map(section => `
+      <div class="step">
+        <h2><span class="step-num">${CATALOG_SECTIONS.indexOf(section) + 1}</span> ${section.name[document.documentElement.lang]}</h2>
+        <p class="step-sub">${section.blurb[document.documentElement.lang]}</p>
+        <div class="toy-grid">
+          ${section.toys.map(toy => `
+            <div class="toy-card" data-toy="${toy.id}" data-section="${section.id}">
+              <div class="toy-icon">${toy.img}</div>
+              <div class="toy-name">${toy.name[document.documentElement.lang]}</div>
+              <button type="button" class="btn btn-outline try-me-btn" style="padding:4px 12px;font-size:.72rem;margin-top:6px;" data-toy="${toy.id}" data-section="${section.id}" data-i18n="catalog.tryme"></button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+    applyI18n(mount);
+
+    mount.querySelectorAll('.try-me-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const section = CATALOG_SECTIONS.find(s => s.id === btn.dataset.section);
+        const toy = section.toys.find(ty => ty.id === btn.dataset.toy);
+        document.getElementById('tryMeImg').innerHTML = toy.img;
+        document.getElementById('tryMeName').textContent = toy.name[document.documentElement.lang];
+        document.getElementById('tryMeModal').classList.add('open');
+      });
+    });
+  }
+
+  document.getElementById('tryMeClose').addEventListener('click', () => {
+    document.getElementById('tryMeModal').classList.remove('open');
+  });
+  document.getElementById('tryMeModal').addEventListener('click', (e) => {
+    if (e.target.id === 'tryMeModal') e.target.classList.remove('open');
+  });
+
+  renderCatalog();
+  document.addEventListener('bb:langchange', renderCatalog);
+</script>
+</body>
+</html>

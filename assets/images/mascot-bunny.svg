@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" role="img" aria-labelledby="mascotTitle">
+  <title id="mascotTitle">Busy Bunny mascot</title>
+  <defs>
+    <linearGradient id="earGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f3e9ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- shadow -->
+  <ellipse cx="150" cy="325" rx="70" ry="10" fill="#000000" opacity="0.08"/>
+
+  <!-- legs -->
+  <g id="legLeft">
+    <ellipse cx="120" cy="300" rx="26" ry="18" fill="#ffffff"/>
+  </g>
+  <g id="legRight">
+    <ellipse cx="180" cy="300" rx="26" ry="18" fill="#ffffff"/>
+  </g>
+
+  <!-- body / jumpsuit -->
+  <path d="M95 190 C95 150 118 130 150 130 C182 130 205 150 205 190 L205 265 C205 292 182 308 150 308 C118 308 95 292 95 265 Z" fill="#9b5de5"/>
+  <!-- jumpsuit zipper -->
+  <rect x="146" y="150" width="8" height="130" rx="4" fill="#ffffff" opacity="0.85"/>
+  <!-- chest logo dot -->
+  <circle cx="150" cy="205" r="16" fill="#ffffff"/>
+  <path d="M150 197 q9 6 0 16 q-9 -10 0 -16 Z" fill="#9b5de5"/>
+
+  <!-- arm left (waving) -->
+  <g id="armLeft" transform="rotate(-15 118 190)">
+    <ellipse cx="102" cy="215" rx="17" ry="34" fill="#9b5de5"/>
+    <circle cx="98" cy="246" r="15" fill="#ffffff"/>
+  </g>
+  <!-- arm right (waving) -->
+  <g id="armRight" transform="rotate(45 205 190)">
+    <ellipse cx="222" cy="205" rx="17" ry="34" fill="#9b5de5"/>
+    <circle cx="235" cy="178" r="15" fill="#ffffff"/>
+  </g>
+
+  <!-- ears -->
+  <g id="earLeft" transform="rotate(-8 108 70)">
+    <ellipse cx="108" cy="70" rx="26" ry="70" fill="url(#earGrad)" stroke="#e3cbff" stroke-width="2"/>
+    <ellipse cx="108" cy="70" rx="12" ry="52" fill="#ffd6e8"/>
+  </g>
+  <g id="earRight" transform="rotate(8 192 70)">
+    <ellipse cx="192" cy="70" rx="26" ry="70" fill="url(#earGrad)" stroke="#e3cbff" stroke-width="2"/>
+    <ellipse cx="192" cy="70" rx="12" ry="52" fill="#ffd6e8"/>
+  </g>
+
+  <!-- head -->
+  <circle cx="150" cy="150" r="78" fill="#ffffff" stroke="#f0e2ff" stroke-width="2"/>
+
+  <!-- cheeks -->
+  <circle cx="108" cy="165" r="12" fill="#ffc7de" opacity="0.8"/>
+  <circle cx="192" cy="165" r="12" fill="#ffc7de" opacity="0.8"/>
+
+  <!-- eyes -->
+  <circle cx="128" cy="148" r="8" fill="#3a2150"/>
+  <circle cx="172" cy="148" r="8" fill="#3a2150"/>
+  <circle cx="125" cy="145" r="2.5" fill="#ffffff"/>
+  <circle cx="169" cy="145" r="2.5" fill="#ffffff"/>
+
+  <!-- nose + mouth -->
+  <ellipse cx="150" cy="163" rx="6" ry="4" fill="#ff9ec4"/>
+  <path d="M150 167 Q150 176 140 178" stroke="#3a2150" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M150 167 Q150 176 160 178" stroke="#3a2150" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- purple cap band across head (nod to logo cap) -->
+  <path d="M74 118 Q150 92 226 118 L226 108 Q150 82 74 108 Z" fill="#9b5de5"/>
+</svg>

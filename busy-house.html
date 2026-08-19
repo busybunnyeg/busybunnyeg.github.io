@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Busy Bunny — Busy House</title>
+<link rel="icon" href="assets/images/logo-real.jpg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+  <section class="placeholder-page">
+    <div class="container">
+      <div class="emoji">🏠</div>
+      <h1 data-i18n="placeholder.busyhouse.title"></h1>
+      <p data-i18n="placeholder.busyhouse.desc"></p>
+      <a href="#" id="placeholderWaBtn" class="btn btn-whatsapp" target="_blank" rel="noopener">
+        <span>💬</span> <span data-i18n="placeholder.cta"></span>
+      </a>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  renderHeader('home');
+  renderFooter();
+  function setWa(){ document.getElementById('placeholderWaBtn').href = waLink(t('wa.order.title') + ' — ' + t('placeholder.busyhouse.title')); }
+  setWa();
+  document.addEventListener('bb:langchange', setWa);
+</script>
+</body>
+</html>
